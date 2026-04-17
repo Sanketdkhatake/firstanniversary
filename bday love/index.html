@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Happy Anniversary 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --rose: #e8a0a0;
+    --deep-rose: #c0636b;
+    --blush: #fdf0f0;
+    --petal: #f9d9d9;
+    --cream: #fffaf8;
+    --text: #4a2c2c;
+    --muted: #9a6b6b;
+    --gold: #c9956a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Lato', sans-serif; background: var(--blush); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+  .cursor-heart { position: fixed; pointer-events: none; z-index: 9999; font-size: 14px; animation: floatHeart 1s ease-out forwards; }
+  @keyframes floatHeart { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-60px) scale(0.4); } }
+
+  .petals-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .petal { position: absolute; width: 12px; height: 18px; background: radial-gradient(ellipse at 40% 40%, #f5c0c0, #e89090aa); border-radius: 60% 40% 60% 40%; opacity: 0; animation: fallPetal linear infinite; }
+  @keyframes fallPetal { 0% { transform: translateY(-40px) rotate(0deg); opacity: 0.7; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+
+  .modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(74,44,44,0.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; padding: 16px; }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal-box { background: white; border-radius: 28px; padding: 44px 36px 36px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 24px 80px #c0636b50; transform: scale(0.85) translateY(20px); transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); max-height: 90vh; overflow-y: auto; }
+  .modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
+  .modal-emoji { font-size: 3.5rem; display: block; margin-bottom: 12px; animation: bounceIn 0.6s ease; }
+  @keyframes bounceIn { 0% { transform: scale(0) rotate(-10deg); } 60% { transform: scale(1.2) rotate(5deg); } 100% { transform: scale(1) rotate(0); } }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--deep-rose); margin-bottom: 10px; }
+  .modal-body { color: var(--muted); font-size: 0.92rem; line-height: 1.75; margin-bottom: 24px; }
+  .modal-timer { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--gold); margin: 12px 0 20px; }
+  .modal-btn { padding: 13px 32px; background: linear-gradient(135deg, var(--rose), var(--deep-rose)); color: white; border: none; border-radius: 30px; font-size: 1rem; font-family: 'Lato', sans-serif; cursor: pointer; box-shadow: 0 4px 20px #c0636b50; transition: transform 0.2s, box-shadow 0.2s; }
+  .modal-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px #c0636b60; }
+
+  #lock-screen { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #fdf0f0 0%, #f5d5d5 50%, #fdf0f0 100%); flex-direction: column; padding: 16px; overflow-y: auto; }
+  .lock-card { background: white; border-radius: 28px; padding: 44px 36px 36px; box-shadow: 0 20px 60px #d8909040; text-align: center; max-width: 380px; width: 100%; position: relative; }
+  .lock-heart { font-size: 52px; display: block; margin-bottom: 16px; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+  .lock-card h1 { font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--deep-rose); margin-bottom: 8px; }
+  .lock-card > p { color: var(--muted); font-size: 0.88rem; margin-bottom: 24px; font-style: italic; }
+  .password-input { width: 100%; padding: 14px 18px; border: 2px solid var(--petal); border-radius: 14px; font-size: 1.1rem; text-align: center; letter-spacing: 4px; font-family: 'Lato', sans-serif; color: var(--text); background: var(--blush); outline: none; transition: border-color 0.3s, box-shadow 0.3s; margin-bottom: 14px; }
+  .password-input:focus { border-color: var(--rose); box-shadow: 0 0 0 4px #e8a0a020; }
+  .password-input.shake { animation: shake 0.4s ease; border-color: #c0636b; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+  .unlock-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--rose), var(--deep-rose)); color: white; border: none; border-radius: 14px; font-size: 1rem; font-family: 'Lato', sans-serif; cursor: pointer; letter-spacing: 1px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 20px #c0636b50; }
+  .unlock-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px #c0636b60; }
+  .unlock-btn:active { transform: scale(0.98); }
+  .error-msg { color: var(--deep-rose); font-size: 0.85rem; margin-top: 10px; min-height: 20px; }
+
+  /* ══ HINTS — ONE BY ONE ══ */
+  .hint-toggle-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; padding: 9px 20px; background: transparent; border: 1.5px solid var(--petal); border-radius: 30px; color: var(--muted); font-size: 0.82rem; font-family: 'Lato', sans-serif; cursor: pointer; transition: all 0.2s; }
+  .hint-toggle-btn:hover { border-color: var(--rose); color: var(--deep-rose); background: var(--blush); }
+  .hints-panel { margin-top: 16px; text-align: left; display: none; }
+  .hints-panel.open { display: block; animation: slideDown 0.3s ease; }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+  .hint-item { background: var(--blush); border-radius: 12px; padding: 12px 16px; margin-bottom: 8px; border-left: 3px solid var(--rose); display: flex; gap: 10px; align-items: flex-start; animation: slideDown 0.35s ease; }
+  .hint-num-badge { background: var(--rose); color: white; font-size: 0.7rem; font-weight: 700; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .hint-item-text { font-size: 0.83rem; color: var(--text); line-height: 1.5; }
+  .hint-item-text em { font-style: italic; color: var(--deep-rose); }
+  .next-hint-btn { display: block; width: 100%; margin-top: 10px; padding: 9px 16px; background: linear-gradient(135deg, var(--rose), var(--deep-rose)); color: white; border: none; border-radius: 20px; font-size: 0.82rem; font-family: 'Lato', sans-serif; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 3px 12px #c0636b30; }
+  .next-hint-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px #c0636b40; }
+  .hint-format-note { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 8px; font-style: italic; }
+  .all-hints-shown { font-size: 0.78rem; color: var(--deep-rose); text-align: center; margin-top: 8px; font-style: italic; }
+
+  #main-page { display: none; position: relative; z-index: 1; }
+
+  .hero { text-align: center; padding: 80px 20px 60px; position: relative; overflow: hidden; }
+  .hero-bg-rings { position: absolute; inset: 0; pointer-events: none; }
+  .hero-bg-rings::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; border: 1px solid #e8a0a020; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .hero-bg-rings::after { content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%; border: 1px solid #e8a0a030; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  .hero-subtitle { font-size: 0.78rem; letter-spacing: 5px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 6vw, 3.8rem); color: var(--deep-rose); line-height: 1.2; margin-bottom: 16px; }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-divider { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 24px auto; max-width: 280px; }
+  .hero-divider span { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--petal), transparent); }
+  .hero p { font-size: 1rem; color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.8; }
+  .sparkle-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; padding: 13px 30px; background: linear-gradient(135deg, var(--rose), var(--deep-rose)); color: white; border: none; border-radius: 30px; font-size: 0.9rem; font-family: 'Lato', sans-serif; cursor: pointer; box-shadow: 0 4px 20px #c0636b30; transition: transform 0.2s, box-shadow 0.2s; animation: glowPulse 3s ease-in-out infinite; }
+  .sparkle-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 32px #c0636b50; }
+  @keyframes glowPulse { 0%,100% { box-shadow: 0 4px 20px #c0636b30; } 50% { box-shadow: 0 4px 36px #c0636b70; } }
+
+  .timer-strip { background: linear-gradient(135deg, var(--deep-rose), #8b3040); color: white; text-align: center; padding: 22px 16px; }
+  .timer-label { font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; opacity: 0.8; margin-bottom: 12px; }
+  .timer-display { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .timer-unit { display: flex; flex-direction: column; align-items: center; }
+  .timer-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 600; line-height: 1; }
+  .timer-lab { font-size: 0.65rem; opacity: 0.7; letter-spacing: 2px; margin-top: 4px; }
+  .timer-sep { font-size: 1.8rem; opacity: 0.4; align-self: center; }
+
+  .reasons-strip { background: var(--cream); border-top: 1px solid var(--petal); border-bottom: 1px solid var(--petal); padding: 12px 0; overflow: hidden; position: relative; }
+  .reasons-strip::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 80px; background: linear-gradient(to right, var(--cream), transparent); z-index: 2; }
+  .reasons-strip::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 80px; background: linear-gradient(to left, var(--cream), transparent); z-index: 2; }
+  .reasons-track { display: flex; animation: scrollReasons 45s linear infinite; width: max-content; }
+  .reasons-track:hover { animation-play-state: paused; }
+  .reason-item { display: flex; align-items: center; gap: 6px; padding: 0 26px; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+  .reason-dot { color: var(--rose); }
+  @keyframes scrollReasons { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  .section { max-width: 900px; margin: 0 auto; padding: 48px 16px 64px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--deep-rose); text-align: center; margin-bottom: 8px; }
+  .section-sub { text-align: center; color: var(--muted); font-size: 0.85rem; margin-bottom: 36px; font-style: italic; }
+
+  .timeline { position: relative; max-width: 600px; margin: 0 auto; }
+  .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, transparent, var(--petal), transparent); transform: translateX(-50%); }
+  .timeline-item { display: flex; margin-bottom: 36px; position: relative; }
+  .timeline-item:nth-child(odd) { justify-content: flex-end; padding-right: calc(50% + 28px); }
+  .timeline-item:nth-child(even) { justify-content: flex-start; padding-left: calc(50% + 28px); }
+  .timeline-dot { position: absolute; left: 50%; top: 18px; width: 16px; height: 16px; background: var(--rose); border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 3px var(--petal); transform: translateX(-50%); transition: transform 0.3s, box-shadow 0.3s; }
+  .timeline-item:hover .timeline-dot { transform: translateX(-50%) scale(1.4); box-shadow: 0 0 0 6px #e8a0a030; }
+  .timeline-card { background: white; border-radius: 16px; padding: 18px 20px; box-shadow: 0 4px 20px #d8909015; border: 1px solid var(--petal); max-width: 220px; width: 100%; transition: transform 0.3s, box-shadow 0.3s; }
+  .timeline-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px #d8909025; }
+  .timeline-date { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); margin-bottom: 5px; }
+  .timeline-event { font-family: 'Playfair Display', serif; font-size: 0.98rem; color: var(--text); margin-bottom: 5px; }
+  .timeline-note { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+  @media (max-width: 520px) {
+    .timeline::before { left: 20px; }
+    .timeline-item { padding-right: 0 !important; padding-left: 52px !important; justify-content: flex-start !important; }
+    .timeline-dot { left: 20px !important; }
+    .timeline-card { max-width: 100%; }
+  }
+
+  .photo-section-inner { background: white; border-radius: 24px; padding: 32px 24px; box-shadow: 0 8px 40px #d8909018; }
+  .photo-instruction { text-align: center; font-size: 0.85rem; color: var(--muted); margin-bottom: 24px; line-height: 1.6; background: var(--blush); border-radius: 12px; padding: 14px 20px; border: 1px dashed var(--rose); }
+  .photo-instruction strong { color: var(--deep-rose); }
+  .upload-pool-label { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--deep-rose); margin-bottom: 12px; text-align: center; }
+  .upload-pool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 28px; min-height: 90px; padding: 16px; background: var(--blush); border-radius: 16px; border: 2px dashed var(--rose); position: relative; transition: background 0.2s; }
+  .upload-pool.drag-over { background: #f9d9d9; border-color: var(--deep-rose); }
+  .pool-photo { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; cursor: grab; border: 2px solid white; box-shadow: 0 3px 10px rgba(0,0,0,0.15); transition: transform 0.2s, box-shadow 0.2s; position: relative; flex-shrink: 0; }
+  .pool-photo:hover { transform: scale(1.08) rotate(2deg); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+  .pool-photo.dragging { opacity: 0.4; transform: scale(0.9); cursor: grabbing; }
+  .pool-photo.his-pick { border-color: #a0c4e8; }
+  .pool-add-btn { width: 72px; height: 72px; border-radius: 10px; border: 2px dashed var(--rose); background: white; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; color: var(--muted); font-size: 0.7rem; gap: 4px; transition: all 0.2s; flex-shrink: 0; }
+  .pool-add-btn:hover { background: var(--blush); border-color: var(--deep-rose); color: var(--deep-rose); }
+  .pool-add-icon { font-size: 1.4rem; }
+  .frames-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 560px; margin: 0 auto 20px; }
+  .frames-col { display: flex; flex-direction: column; gap: 0; }
+  .frames-col-header { text-align: center; padding: 10px 14px; border-radius: 12px 12px 0 0; font-family: 'Playfair Display', serif; font-size: 0.88rem; margin-bottom: 10px; border-radius: 12px; }
+  .frames-col-header.his { background: #e8f0fd; color: #3a5a8c; border: 1px solid #b8d0f0; }
+  .frames-col-header.hers { background: var(--blush); color: var(--deep-rose); border: 1px solid var(--petal); }
+  .frames-col-inner { display: flex; flex-direction: column; gap: 12px; }
+  .photo-frame { aspect-ratio: 3/4; border-radius: 16px; border: 2px dashed var(--rose); background: var(--blush); position: relative; overflow: hidden; transition: all 0.25s; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-size: 0.75rem; gap: 6px; }
+  .photo-frame.his-frame { border-color: #a0c4e8; background: #f0f6ff; }
+  .photo-frame.drag-over-frame { border-color: var(--deep-rose); background: #f9d9d9; transform: scale(1.03); box-shadow: 0 8px 28px #c0636b30; }
+  .photo-frame.has-photo { border-style: solid; border-color: var(--petal); }
+  .photo-frame.has-photo.his-frame { border-color: #a0c4e8; }
+  .photo-frame.has-photo:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 16px 40px #d8909030; }
+  .photo-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+  .frame-number { position: absolute; top: 8px; left: 10px; width: 22px; height: 22px; background: var(--rose); color: white; border-radius: 50%; font-size: 0.65rem; font-weight: 700; display: flex; align-items: center; justify-content: center; z-index: 2; opacity: 0.8; }
+  .photo-frame.his-frame .frame-number { background: #6a9fcb; }
+  .frame-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(74,44,44,0.75)); color: white; font-size: 0.72rem; padding: 28px 10px 10px; opacity: 0; transition: opacity 0.3s; text-align: center; z-index: 2; font-style: italic; }
+  .photo-frame.has-photo:hover .frame-caption { opacity: 1; }
+  .frame-remove { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; background: rgba(192,99,107,0.9); border: none; border-radius: 50%; color: white; font-size: 0.75rem; cursor: pointer; display: none; align-items: center; justify-content: center; z-index: 3; transition: transform 0.2s; }
+  .photo-frame.has-photo:hover .frame-remove { display: flex; }
+  .frame-remove:hover { transform: scale(1.2); }
+  .frame-drop-hint { font-size: 1.6rem; }
+  .frame-drop-text { font-size: 0.7rem; color: var(--muted); }
+  .arrange-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+  .arrange-btn { padding: 9px 22px; border-radius: 20px; border: 1.5px solid var(--rose); background: transparent; color: var(--deep-rose); font-family: 'Lato', sans-serif; font-size: 0.83rem; cursor: pointer; transition: all 0.2s; }
+  .arrange-btn:hover { background: var(--rose); color: white; }
+  .arrange-btn.primary { background: linear-gradient(135deg, var(--rose), var(--deep-rose)); color: white; border-color: transparent; }
+  .gallery-completed { display: none; }
+  .gallery-completed.visible { display: block; animation: fadeIn 0.6s ease; }
+  .polaroid-gallery { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 20px 0; }
+  .polaroid-card { background: white; padding: 10px 10px 38px; box-shadow: 0 8px 28px rgba(0,0,0,0.14); border-radius: 2px; cursor: pointer; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s; position: relative; }
+  .polaroid-card:nth-child(1) { transform: rotate(-3deg); }
+  .polaroid-card:nth-child(2) { transform: rotate(1.5deg); }
+  .polaroid-card:nth-child(3) { transform: rotate(-1deg) translateY(8px); }
+  .polaroid-card:nth-child(4) { transform: rotate(2.5deg) translateY(-4px); }
+  .polaroid-card:nth-child(5) { transform: rotate(-2deg); }
+  .polaroid-card:nth-child(6) { transform: rotate(1deg) translateY(6px); }
+  .polaroid-card:hover { transform: rotate(0deg) scale(1.08) translateY(-8px) !important; box-shadow: 0 20px 50px rgba(0,0,0,0.22); z-index: 10; }
+  .polaroid-card img { width: 130px; height: 160px; object-fit: cover; display: block; }
+  .polaroid-caption { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: 0.72rem; color: var(--muted); font-style: italic; font-family: 'Playfair Display', serif; }
+  .rearrange-btn { display: block; margin: 24px auto 0; padding: 10px 24px; border-radius: 20px; border: 1.5px solid var(--rose); background: transparent; color: var(--deep-rose); font-family: 'Lato', sans-serif; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+  .rearrange-btn:hover { background: var(--rose); color: white; }
+
+  .jar-section { background: white; border-radius: 24px; padding: 32px; box-shadow: 0 8px 32px #d8909018; text-align: center; }
+  .jar-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
+  .memory-pill { padding: 9px 18px; border-radius: 30px; font-size: 0.8rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; border: none; font-family: 'Lato', sans-serif; }
+  .memory-pill:hover { transform: scale(1.08) translateY(-2px); box-shadow: 0 6px 16px #d8909030; }
+  .memory-pill:nth-child(odd) { background: var(--blush); color: var(--deep-rose); }
+  .memory-pill:nth-child(even) { background: var(--petal); color: var(--text); }
+  .memory-display { background: var(--blush); border-radius: 16px; padding: 22px; margin-top: 16px; font-family: 'Playfair Display', serif; font-style: italic; color: var(--text); font-size: 1rem; line-height: 1.7; min-height: 70px; display: flex; align-items: center; justify-content: center; transition: opacity 0.3s; border: 1px solid var(--petal); }
+
+  .song-card { background: linear-gradient(135deg, var(--deep-rose), #7a2535); border-radius: 24px; padding: 32px; color: white; text-align: center; position: relative; overflow: hidden; max-width: 380px; margin: 0 auto; }
+  .song-card::before { content: '♪'; position: absolute; font-size: 220px; opacity: 0.05; top: -50px; right: -40px; font-family: serif; pointer-events: none; }
+  .song-vinyl { width: 88px; height: 88px; background: #140808; border-radius: 50%; margin: 0 auto 18px; display: flex; align-items: center; justify-content: center; position: relative; animation: spin 5s linear infinite paused; transition: filter 0.3s; }
+  .song-vinyl.playing { animation-play-state: running; filter: drop-shadow(0 0 16px rgba(232,160,160,0.5)); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .song-vinyl::after { content: ''; position: absolute; width: 22px; height: 22px; background: var(--deep-rose); border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); }
+  .vinyl-groove { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,0.07); }
+  .song-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: 4px; }
+  .song-artist { font-size: 0.8rem; opacity: 0.7; margin-bottom: 18px; }
+  .song-note { font-size: 0.83rem; opacity: 0.85; line-height: 1.7; font-style: italic; }
+  .song-play-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 11px 26px; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); border-radius: 30px; color: white; font-size: 0.85rem; font-family: 'Lato', sans-serif; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+  .song-play-btn:hover { background: rgba(255,255,255,0.28); transform: scale(1.04); }
+
+  /* WORD SEARCH */
+  .game-area { background: white; border-radius: 24px; padding: 28px 16px; box-shadow: 0 8px 32px #d8909018; }
+  .game-status { text-align: center; font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--muted); margin-bottom: 16px; min-height: 28px; }
+  .word-search-grid { display: grid; grid-template-columns: repeat(15, 1fr); gap: 2px; margin-bottom: 20px; user-select: none; }
+  .ws-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: clamp(0.55rem, 1.4vw, 0.82rem); font-weight: 600; border-radius: 5px; cursor: pointer; color: var(--text); background: var(--blush); transition: background 0.12s; -webkit-tap-highlight-color: transparent; touch-action: none; }
+  .ws-cell.selecting { background: var(--petal); color: var(--deep-rose); transform: scale(1.1); }
+  .ws-cell.found { background: linear-gradient(135deg, #f5a0a0, #d96060); color: white; }
+  .word-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+  .word-chip { padding: 5px 14px; border-radius: 20px; background: var(--blush); border: 1.5px solid var(--petal); font-size: 0.76rem; color: var(--muted); letter-spacing: 1px; transition: all 0.3s; }
+  .word-chip.found { background: linear-gradient(135deg, var(--rose), var(--deep-rose)); color: white; border-color: transparent; text-decoration: line-through; }
+  .ws-actions { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+  .ws-btn { padding: 9px 22px; border-radius: 20px; border: 1.5px solid var(--rose); background: transparent; color: var(--deep-rose); font-family: 'Lato', sans-serif; font-size: 0.83rem; cursor: pointer; transition: all 0.2s; }
+  .ws-btn:hover { background: var(--rose); color: white; }
+  .congrats-banner { text-align: center; font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--deep-rose); padding: 24px; display: none; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* CROSSWORD */
+  .crossword-wrap { background: white; border-radius: 24px; padding: 28px 16px; box-shadow: 0 8px 32px #d8909018; }
+  .cw-grid-container { overflow-x: auto; margin-bottom: 20px; -webkit-overflow-scrolling: touch; }
+  .cw-grid { display: inline-grid; gap: 2px; }
+  .cw-cell { width: 34px; height: 34px; position: relative; }
+  .cw-cell.black { background: var(--text); border-radius: 4px; }
+  .cw-cell.white { background: white; border: 1.5px solid var(--petal); border-radius: 4px; transition: background 0.15s; }
+  .cw-cell.white.active { border-color: var(--rose); background: #fff0f0; }
+  .cw-cell.white.highlighted { background: var(--blush); }
+  .cw-num { position: absolute; top: 1px; left: 2px; font-size: 0.5rem; color: var(--muted); line-height: 1; }
+  .cw-input { width: 100%; height: 100%; border: none; outline: none; background: transparent; text-align: center; font-size: 0.95rem; font-weight: 700; font-family: 'Lato', sans-serif; color: var(--text); text-transform: uppercase; cursor: pointer; caret-color: transparent; }
+  .cw-clues { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 500px) { .cw-clues { grid-template-columns: 1fr; } }
+  .cw-clue-group h3 { font-family: 'Playfair Display', serif; color: var(--deep-rose); margin-bottom: 12px; font-size: 1rem; }
+  .cw-clue { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; cursor: pointer; padding: 5px 8px; border-radius: 6px; transition: background 0.2s; }
+  .cw-clue:hover { background: var(--blush); }
+  .cw-clue.active { background: var(--petal); color: var(--deep-rose); }
+  .cw-clue.solved { color: #5cb85c; text-decoration: line-through; }
+  .cw-actions { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+  .cw-btn { padding: 10px 20px; border-radius: 20px; border: 2px solid var(--rose); background: transparent; color: var(--deep-rose); font-family: 'Lato', sans-serif; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+  .cw-btn:hover { background: var(--rose); color: white; border-color: var(--rose); }
+
+  /* TTT */
+  .ttt-wrap { background: white; border-radius: 24px; padding: 32px 20px; box-shadow: 0 8px 32px #d8909018; max-width: 380px; margin: 0 auto; text-align: center; }
+  .ttt-status { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--muted); margin-bottom: 16px; min-height: 28px; }
+  .ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 auto 22px; max-width: 230px; }
+  .ttt-cell { aspect-ratio: 1; background: var(--blush); border-radius: 14px; border: 2px solid var(--petal); display: flex; align-items: center; justify-content: center; font-size: 2rem; cursor: pointer; transition: background 0.15s, transform 0.15s, box-shadow 0.15s; -webkit-tap-highlight-color: transparent; }
+  .ttt-cell:hover { background: var(--petal); transform: scale(1.06); box-shadow: 0 4px 16px #d8909025; }
+  .ttt-cell.win { background: linear-gradient(135deg, #f5a0a0, #d96060); border-color: transparent; }
+  .ttt-score { display: flex; justify-content: center; gap: 32px; margin-bottom: 18px; }
+  .ttt-score-box { text-align: center; }
+  .ttt-score-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--deep-rose); }
+  .ttt-score-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; }
+  .ttt-reset { padding: 10px 28px; border-radius: 20px; border: 2px solid var(--rose); background: transparent; color: var(--deep-rose); font-family: 'Lato', sans-serif; font-size: 0.88rem; cursor: pointer; transition: all 0.2s; }
+  .ttt-reset:hover { background: var(--rose); color: white; }
+  .ttt-game-count { font-size: 0.73rem; color: var(--muted); font-style: italic; margin-bottom: 10px; }
+
+  /* DOTS & BOXES */
+  .dab-wrap { background: white; border-radius: 24px; padding: 32px 20px; box-shadow: 0 8px 32px #d8909018; max-width: 520px; margin: 0 auto; text-align: center; }
+  .dab-score-row { display: flex; justify-content: center; gap: 0; margin-bottom: 18px; border-radius: 16px; overflow: hidden; border: 1px solid var(--petal); }
+  .dab-score-box { flex: 1; padding: 12px 8px; text-align: center; }
+  .dab-score-box:first-child { background: var(--blush); border-right: 1px solid var(--petal); }
+  .dab-score-box:last-child { background: #f0f6ff; }
+  .dab-score-box:nth-child(2) { background: white; border-right: 1px solid var(--petal); padding: 12px 4px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .dab-score-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--deep-rose); line-height: 1; }
+  .dab-score-box:last-child .dab-score-num { color: #4a7ab5; }
+  .dab-score-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; margin-top: 2px; }
+  .dab-status { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; min-height: 26px; }
+  .dab-canvas-wrap { display: flex; justify-content: center; margin-bottom: 16px; touch-action: none; overflow-x: auto; }
+  canvas#dab-canvas { cursor: pointer; border-radius: 12px; max-width: 100%; }
+  .dab-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .dab-btn { padding: 10px 24px; border-radius: 20px; border: 2px solid var(--rose); background: transparent; color: var(--deep-rose); font-family: 'Lato', sans-serif; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
+  .dab-btn:hover { background: var(--rose); color: white; }
+  .dab-legend { display: flex; gap: 18px; justify-content: center; margin-bottom: 14px; font-size: 0.78rem; color: var(--muted); }
+  .dab-legend-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
+
+  /* LETTER */
+  .letter-card { background: white; border-radius: 24px; padding: 50px 40px; box-shadow: 0 8px 40px #d8909018; max-width: 600px; margin: 0 auto; position: relative; }
+  .letter-card::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 8rem; color: var(--petal); position: absolute; top: -10px; left: 20px; line-height: 1; pointer-events: none; }
+  .letter-card p { font-size: 0.97rem; line-height: 1.9; color: var(--muted); margin-bottom: 18px; position: relative; }
+  .letter-card .sign { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; color: var(--deep-rose); text-align: right; margin-top: 24px; }
+
+  footer { text-align: center; padding: 48px 20px 70px; color: var(--muted); font-size: 0.8rem; font-style: italic; }
+
+  @media (max-width: 480px) {
+    .word-search-grid { grid-template-columns: repeat(12, 1fr); }
+    .lock-card { padding: 32px 20px 28px; }
+    .letter-card { padding: 36px 22px; }
+    .cw-cell { width: 26px; height: 26px; }
+    .cw-input { font-size: 0.8rem; }
+    .timer-num { font-size: 1.7rem; }
+    .hero h1 { font-size: 2rem; }
+    .frames-split { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pool-photo { width: 60px; height: 60px; }
+    .pool-add-btn { width: 60px; height: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="petals-bg" id="petals"></div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal-box">
+    <span class="modal-emoji">😤🙄😑</span>
+    <h2 class="modal-title">ONE WHOLE YEAR?!</h2>
+    <p class="modal-body">
+      Congratulations on successfully completing <strong>1 year with whatever you call me —</strong><br/>
+      because you STILL haven't given me a nickname.<br/><br/>
+      Not even one! After 365 days! Unbelievable.<br/>
+      I've been calling you <em>"baby, payaluuuuuuu, shonaa"</em> this whole time and I get… nothing? It's OK ik you dont love me! 😤
+    </p>
+    <div class="modal-timer" id="login-timer-display">⏱️ Loading...</div>
+    <button class="modal-btn" onclick="closeLoginModal()">Okay fine, open your gift 💕</button>
+  </div>
+</div>
+
+<!-- TTT WIN MODAL -->
+<div class="modal-overlay" id="ttt-modal">
+  <div class="modal-box">
+    <span class="modal-emoji">🎉💕</span>
+    <h2 class="modal-title">You Won Me!</h2>
+    <p class="modal-body">Just like in this game — you always win with me.<br/>I was never going to let you lose what matters most. 💕</p>
+    <button class="modal-btn" onclick="closeTttModal()">Awww 🥹</button>
+  </div>
+</div>
+
+<!-- DOTS WIN MODAL -->
+<div class="modal-overlay" id="dab-modal">
+  <div class="modal-box">
+    <span class="modal-emoji" id="dab-modal-emoji">🎉</span>
+    <h2 class="modal-title" id="dab-modal-title">Game Over!</h2>
+    <p class="modal-body" id="dab-modal-body">Great game!</p>
+    <button class="modal-btn" onclick="document.getElementById('dab-modal').classList.remove('active');dabReset()">Play Again 💕</button>
+  </div>
+</div>
+
+<!-- PASSWORD SCREEN -->
+<div id="lock-screen">
+  <div class="lock-card">
+    <span class="lock-heart">🌹</span>
+    <h1>A Gift For You</h1>
+    <p>Enter our special date to open your surprise…</p>
+    <input type="password" class="password-input" id="pw-input" placeholder="••••••••" maxlength="20" autocomplete="off" inputmode="numeric" />
+    <button class="unlock-btn" onclick="checkPassword()">Open My Heart 💕</button>
+    <div class="error-msg" id="error-msg"></div>
+    <button class="hint-toggle-btn" onclick="toggleHints(this)"><span>🔍</span> Need a hint?</button>
+    <div class="hints-panel" id="hints-panel">
+      <div id="hints-container"></div>
+      <button class="next-hint-btn" id="next-hint-btn" onclick="showNextHint()" style="display:none">Next Hint 🔍</button>
+      <p class="hint-format-note">Format: DDMMYYYY 🗓️</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="main-page">
+
+  <section class="hero">
+    <div class="hero-bg-rings"></div>
+    <p class="hero-subtitle">One Year of Us</p>
+    <h1>Happy <em>First</em><br/>Anniversary, My Love</h1>
+    <div class="hero-divider"><span></span>🌸<span></span></div>
+    <p>Every moment with you has been a gift I never expected<br/>and a love I never want to live without.</p>
+    <button class="sparkle-btn" onclick="document.querySelector('.timer-strip').scrollIntoView({behavior:'smooth'})">✨ Explore your gift</button>
+  </section>
+
+  <div class="timer-strip">
+    <div class="timer-label">🕐 Together Since April 18, 2025 · 9:15 PM</div>
+    <div class="timer-display">
+      <div class="timer-unit"><span class="timer-num" id="t-days">0</span><span class="timer-lab">DAYS</span></div>
+      <div class="timer-sep">·</div>
+      <div class="timer-unit"><span class="timer-num" id="t-hours">0</span><span class="timer-lab">HOURS</span></div>
+      <div class="timer-sep">·</div>
+      <div class="timer-unit"><span class="timer-num" id="t-mins">0</span><span class="timer-lab">MINUTES</span></div>
+      <div class="timer-sep">·</div>
+      <div class="timer-unit"><span class="timer-num" id="t-secs">0</span><span class="timer-lab">SECONDS</span></div>
+    </div>
+  </div>
+
+  <div class="reasons-strip">
+    <div class="reasons-track" id="reasons-track"></div>
+  </div>
+
+  <!-- SONG -->
+  <section class="section">
+    <h2 class="section-title">Our Vibe 🎵</h2>
+    <p class="section-sub">The soundtrack to us</p>
+    <div class="song-card">
+      <div class="song-vinyl" id="vinyl">
+        <div class="vinyl-groove" style="width:78px;height:78px;"></div>
+        <div class="vinyl-groove" style="width:62px;height:62px;"></div>
+        <div class="vinyl-groove" style="width:46px;height:46px;"></div>
+      </div>
+      <div class="song-title">I Think They Call This Love</div>
+      <div class="song-artist">Just feel it Shona ❤️🥹🎵</div>
+      <div class="song-note">Every time I hear this, I think of you.<br/>I hope it always stays that way.</div>
+      <button class="song-play-btn" onclick="toggleVinyl(this)">▶ Play in your heart</button>
+      <audio id="song"><source src="assets/I_Think_They_Call_This_Love_Cover.mp3" type="audio/mpeg"></audio>
+    </div>
+  </section>
+
+  <!-- OUR STORY -->
+  <section class="section">
+    <h2 class="section-title">Our Story 🌸</h2>
+    <p class="section-sub">The moments that made us, us</p>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-card"><div class="timeline-date">April 18, 2025</div><div class="timeline-event">The Beginning 💕</div><div class="timeline-note">The night everything changed. 9:15 PM. Us.</div></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-card"><div class="timeline-date">Our First Time</div><div class="timeline-event">Linkcode 💻</div><div class="timeline-note">Lazy mornings in Linkcode, random hangouts and figuring out our thing.</div></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-card"><div class="timeline-date">Random Dates</div><div class="timeline-event">Sweets ☕</div><div class="timeline-note">Coffee Nation, Waffles and so much more. Always you, always us.</div></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-card"><div class="timeline-date">Fights and Love 😤💘</div><div class="timeline-event">College and Station 📖</div><div class="timeline-note">Sitting beside each other in class, breaks, holding hands — always close.</div></div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-card"><div class="timeline-date">April 18, 2026</div><div class="timeline-event">One Year 🌹</div><div class="timeline-note">And I'd choose you a thousand times over.</div></div></div>
+    </div>
+  </section>
+
+  <!-- PHOTO SECTION -->
+  <section class="section">
+    <h2 class="section-title">Our Year In Photos 📸</h2>
+    <p class="section-sub">The I 3 already picked💙 — now you add your 3 favourite memories 💕</p>
+    <div class="photo-section-inner">
+      <div class="photo-instruction">
+        <strong>How it works:</strong> I have already picked 3 pics of us and loaded💙. Tap <strong>+ Add your photo</strong> to upload your 3 favourites, then drag them into the right column frames. Fill all 6 to unlock your gallery! 🌸
+      </div>
+      <p class="upload-pool-label">📤 Photo Pool — drag to frames below</p>
+      <div class="upload-pool" id="upload-pool">
+        <div class="pool-add-btn" id="pool-add-btn" onclick="document.getElementById('photo-file-input').click()">
+          <span class="pool-add-icon">＋</span>
+          <span>Add your photo</span>
+        </div>
+      </div>
+      <div class="frames-split" id="frames-split">
+        <div class="frames-col" id="col-his">
+          <div class="frames-col-header his">💙 My Picks</div>
+          <div class="frames-col-inner" id="his-frames"></div>
+        </div>
+        <div class="frames-col" id="col-hers">
+          <div class="frames-col-header hers">💕 Your Picks</div>
+          <div class="frames-col-inner" id="her-frames"></div>
+        </div>
+      </div>
+      <div class="arrange-controls">
+        <button class="arrange-btn" onclick="clearHerFrames()">🗑️ Clear Your frames</button>
+        <button class="arrange-btn primary" id="finish-btn" onclick="finishGallery()" style="display:none">✨ See our gallery!</button>
+      </div>
+    </div>
+    <div class="gallery-completed" id="gallery-completed">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--deep-rose);text-align:center;margin:32px 0 8px;font-size:1.4rem;">Our Memories Together 💕</h3>
+      <p style="text-align:center;color:var(--muted);font-size:0.85rem;font-style:italic;margin-bottom:4px;">Hover over each one 🌸</p>
+      <div class="polaroid-gallery" id="polaroid-gallery"></div>
+      <button class="rearrange-btn" onclick="rearrangeGallery()">🔄 Change Your picks</button>
+    </div>
+  </section>
+
+  <!-- MEMORY JAR -->
+  <section class="section">
+    <h2 class="section-title">Memory Jar 🫙</h2>
+    <p class="section-sub">Tap a memory to relive it</p>
+    <div class="jar-section">
+      <div class="jar-grid" id="jar-grid"></div>
+      <div class="memory-display" id="memory-display">Tap a memory above 💕</div>
+    </div>
+  </section>
+
+  <!-- WORD SEARCH -->
+  <section class="section">
+    <h2 class="section-title">Find Our Words</h2>
+    <p class="section-sub">Hidden in the grid are words that describe us — find them all!</p>
+    <div class="game-area">
+      <div class="game-status" id="game-status">Select letters by clicking &amp; dragging 💕</div>
+      <div class="word-search-grid" id="ws-grid"></div>
+      <div class="word-list" id="word-list"></div>
+      <div class="ws-actions">
+        <button class="ws-btn" onclick="revealAllWords()">✨ Reveal All</button>
+        <button class="ws-btn" onclick="buildWordSearch()">🔄 New Grid</button>
+      </div>
+      <div class="congrats-banner" id="congrats">🎉 You found all the words! Just like we found each other. 🎉</div>
+    </div>
+  </section>
+
+  <!-- CROSSWORD -->
+  <section class="section">
+    <h2 class="section-title">Our Crossword 🧩</h2>
+    <p class="section-sub">Fill in the answers — they're all about us</p>
+    <div class="crossword-wrap">
+      <center><div class="cw-grid-container"><div class="cw-grid" id="cw-grid"></div></div></center>
+      <div class="cw-clues" id="cw-clues"></div>
+      <div class="cw-actions">
+        <button class="cw-btn" onclick="checkCrossword()">Check Answers</button>
+        <button class="cw-btn" onclick="revealCrossword()">Reveal All</button>
+        <button class="cw-btn" onclick="resetCrossword()">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIC TAC TOE -->
+  <section class="section">
+    <h2 class="section-title">Tic Tac Toe 🎮</h2>
+    <p class="section-sub">You're X, I'm O — let's play! (Can you win me? 💕)</p>
+    <div class="ttt-wrap">
+      <div class="ttt-score">
+        <div class="ttt-score-box"><div class="ttt-score-num" id="ttt-x-score">0</div><div class="ttt-score-label">YOU (X)</div></div>
+        <div class="ttt-score-box"><div class="ttt-score-num" id="ttt-tie-score">0</div><div class="ttt-score-label">TIES</div></div>
+        <div class="ttt-score-box"><div class="ttt-score-num" id="ttt-o-score">0</div><div class="ttt-score-label">ME (O)</div></div>
+      </div>
+      <div class="ttt-game-count" id="ttt-game-count">Game 1</div>
+      <div class="ttt-status" id="ttt-status">Your turn! 💕</div>
+      <div class="ttt-board" id="ttt-board"></div>
+      <button class="ttt-reset" onclick="resetTtt(true)">New Game</button>
+    </div>
+  </section>
+
+  <!-- DOTS & BOXES — 7x7 -->
+  <section class="section">
+    <h2 class="section-title">Dots &amp; Boxes 🌸</h2>
+    <p class="section-sub">You're 💕, I'm 💙 — draw lines to claim boxes! Most boxes wins!</p>
+    <div class="dab-wrap">
+      <div class="dab-score-row">
+        <div class="dab-score-box"><div class="dab-score-num" id="dab-her-score">0</div><div class="dab-score-label">YOU 💕</div></div>
+        <div class="dab-score-box">💕 vs 💙</div>
+        <div class="dab-score-box"><div class="dab-score-num" id="dab-his-score">0</div><div class="dab-score-label">ME 💙</div></div>
+      </div>
+      <div class="dab-legend">
+        <span><span class="dab-legend-dot" style="background:#e8a0a0;"></span> Your box</span>
+        <span><span class="dab-legend-dot" style="background:#a0c4e8;"></span> My box</span>
+      </div>
+      <div class="dab-status" id="dab-status">Your turn 💕 — tap a line between two dots!</div>
+      <div class="dab-canvas-wrap">
+        <canvas id="dab-canvas"></canvas>
+      </div>
+      <div class="dab-actions">
+        <button class="dab-btn" onclick="dabReset()">🔄 New Game</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOVE LETTER -->
+  <section class="section">
+    <h2 class="section-title">A Letter From My Heart</h2>
+    <p class="section-sub">Just for you</p>
+    <div class="letter-card">
+      <p>My Shona 💕,</p>
+      <p>One whole year… and honestly, it still feels unreal sometimes. A year of us — of love, of chaos, of laughter, of fights, of growing… and of choosing each other again and again.</p>
+      <p>We weren't perfect, and that's what makes this so real. We fought, we misunderstood each other, we had days where everything felt heavy… but we never left. We stayed. We learned. We understood each other's likes, dislikes, moods, silence — everything. And somewhere in between all of that, we built something so strong that even our worst days couldn't break it.</p>
+      <p>This year wasn't just about love… it was about <em>us becoming better for each other.</em></p>
+      <p>From all those random kisses, forehead kisses, those "babyyy payaluuuuu" moments, to silly arguments and deep talks… every single memory is a part of me now. Every laugh, every tear, every "I'm angry but I still love you" moment — it all matters.</p>
+      <p>You're not just someone I love, Shona… You're someone I've grown with. Someone I've learned patience with. Someone I've learned love with — the real kind.</p>
+      <p>Thank you for staying. Thank you for loving me even when I was difficult. Thank you for being mine.</p>
+      <p>And no matter what happens next… I promise you this — I will keep choosing you. Every day. In every mood. In every version of us.</p>
+      <p>Happy One Year, my Shona 💖 Here's to more love, more kisses, fewer fights (hopefully 😤), and a lifetime of us.</p>
+      <p class="sign">Forever yours 💕</p>
+    </div>
+  </section>
+
+  <footer>Made with every piece of my heart — just for you 🌹</footer>
+</div>
+
+<input type="file" id="photo-file-input" accept="image/*" multiple style="display:none" />
+
+<script>
+// ══ CURSOR HEARTS ══
+document.addEventListener('click', function(e) {
+  const hearts = ['💕','❤️','🌸','✨','💖','🌹'];
+  const h = document.createElement('div');
+  h.className = 'cursor-heart';
+  h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left = (e.clientX - 10) + 'px';
+  h.style.top = (e.clientY - 10) + 'px';
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 1000);
+});
+
+// ══ PASSWORD ══
+const SECRET_PASSWORD = "07072025";
+
+// ══ HINTS — ONE BY ONE ══
+const HINT_DATA = [
+  { text: 'Our first date as a couple 🗓️ — <em>think about the day everything changed</em>' },
+  { text: 'The day I tried something for the very first time 💕 — <em>you were there for it</em>' },
+  { text: 'The metro station of Udyan 🚇 — <em>you know this one</em>' },
+  { text: 'The final clue awaits you — check your Snap 📱 — <em>it\'s waiting there just for you</em>' },
+];
+let hintsShown = 0;
+let hintsOpen = false;
+
+function toggleHints(btn) {
+  const panel = document.getElementById('hints-panel');
+  hintsOpen = !hintsOpen;
+  panel.classList.toggle('open', hintsOpen);
+  if (hintsOpen && hintsShown === 0) {
+    showNextHint();
+  }
+  btn.innerHTML = hintsOpen ? '<span>✕</span> Hide hints' : '<span>🔍</span> Need a hint?';
+}
+
+function showNextHint() {
+  if (hintsShown >= HINT_DATA.length) return;
+  const container = document.getElementById('hints-container');
+  const hint = HINT_DATA[hintsShown];
+  const item = document.createElement('div');
+  item.className = 'hint-item';
+  item.innerHTML = `<div class="hint-num-badge">${hintsShown + 1}</div><div class="hint-item-text">${hint.text}</div>`;
+  container.appendChild(item);
+  hintsShown++;
+  const btn = document.getElementById('next-hint-btn');
+  if (hintsShown < HINT_DATA.length) {
+    btn.style.display = 'block';
+    btn.textContent = `Hint ${hintsShown + 1} of ${HINT_DATA.length} 🔍`;
+  } else {
+    btn.style.display = 'none';
+    const note = document.createElement('p');
+    note.className = 'all-hints-shown';
+    note.textContent = "That's all the hints! You've got this 💕";
+    document.getElementById('hints-container').appendChild(note);
+  }
+}
+
+function checkPassword() {
+  const val = document.getElementById('pw-input').value.trim();
+  const err = document.getElementById('error-msg');
+  if (val === SECRET_PASSWORD) {
+    const ls = document.getElementById('lock-screen');
+    ls.style.transition = 'opacity 0.8s'; ls.style.opacity = '0';
+    setTimeout(() => {
+      ls.style.display = 'none';
+      document.getElementById('main-page').style.display = 'block';
+      spawnPetals(); startTimer(); buildReasons(); showLoginModal(); initPhotoSection();
+    }, 800);
+  } else {
+    err.textContent = '✗ That\'s not quite right, try again 💭';
+    const inp = document.getElementById('pw-input');
+    inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake');
+    setTimeout(() => err.textContent = '', 2500);
+  }
+}
+document.getElementById('pw-input').addEventListener('keydown', e => { if (e.key === 'Enter') checkPassword(); });
+
+// ══ MODAL ══
+function showLoginModal() { updateLoginTimerDisplay(); document.getElementById('login-modal').classList.add('active'); }
+function closeLoginModal() { document.getElementById('login-modal').classList.remove('active'); }
+function updateLoginTimerDisplay() { const el = document.getElementById('login-timer-display'); if (el) el.textContent = '⏱️ ' + getTimerString(); }
+function closeTttModal() { document.getElementById('ttt-modal').classList.remove('active'); }
+
+// ══ TIMER ══
+const START_DATE = new Date('2025-04-18T21:15:00');
+function getTimerString() {
+  const diff = new Date() - START_DATE;
+  if (diff < 0) return 'Soon... 💕';
+  const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+  return `${d}d ${h}h ${m}m ${s}s`;
+}
+function startTimer() {
+  function tick() {
+    const diff = new Date() - START_DATE;
+    const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+    document.getElementById('t-days').textContent=d; document.getElementById('t-hours').textContent=h;
+    document.getElementById('t-mins').textContent=m; document.getElementById('t-secs').textContent=s;
+  }
+  tick(); setInterval(tick, 1000);
+}
+
+// ══ REASONS ══
+const REASONS = ['Your laugh 💕','The way you call me','Late night calls','Forehead kisses 💋','Your eyes when you smile','Coffee Nation ☕','Linkcode side by side 💻','You make everything better','Your hugs 🤗','Our inside jokes','The way you say my name','Every little moment','Your heart 💕','Being yours','You chose me 🌹','One whole year ✨','Always you','My favourite person','Holding hands 🤝','Our random dates'];
+function buildReasons() {
+  const track = document.getElementById('reasons-track');
+  track.innerHTML = [...REASONS,...REASONS].map(r=>`<span class="reason-item"><span class="reason-dot">♥</span>${r}</span>`).join('');
+}
+
+// ══ PETALS ══
+function spawnPetals() {
+  const c = document.getElementById('petals');
+  for (let i = 0; i < 24; i++) {
+    const p = document.createElement('div'); p.className = 'petal';
+    p.style.left = Math.random()*100+'vw'; p.style.width=(8+Math.random()*10)+'px'; p.style.height=(12+Math.random()*14)+'px';
+    p.style.animationDuration=(7+Math.random()*10)+'s'; p.style.animationDelay=(Math.random()*14)+'s';
+    c.appendChild(p);
+  }
+}
+
+// ══ PHOTO SECTION ══
+const HIS_CAPTIONS = ['My fav of us 💙','Look at you 😍','Best memory 💙'];
+const HER_CAPTIONS = ['Your fav 💕','Your best pick 🌸','Your favourite 💖'];
+const HIS_PHOTOS = ['assets/WhatsApp Image 2026-04-17 at 09.49.32.jpeg','assets/WhatsApp Image 2026-04-17 at 09.49.35.jpeg','assets/WhatsApp Image 2026-04-17 at 09.49.34.jpeg'];
+let herFrameData = [null, null, null];
+let dragSrc = null;
+
+function initPhotoSection() {
+  HIS_PHOTOS.forEach((url, i) => { addToPool(url, true, HIS_CAPTIONS[i]); });
+  const hisContainer = document.getElementById('his-frames');
+  hisContainer.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const frame = document.createElement('div');
+    frame.className = 'photo-frame his-frame has-photo';
+    frame.dataset.side = 'his'; frame.dataset.idx = i;
+    frame.innerHTML = `<div class="frame-number" style="background:#6a9fcb">${i+1}</div><img src="${HIS_PHOTOS[i]}" alt="My Pick ${i+1}" /><div class="frame-caption">${HIS_CAPTIONS[i]}</div>`;
+    hisContainer.appendChild(frame);
+  }
+  const herContainer = document.getElementById('her-frames');
+  herContainer.innerHTML = '';
+  for (let i = 0; i < 3; i++) renderHerFrame(i);
+  checkFinish();
+}
+
+function renderHerFrame(idx) {
+  const container = document.getElementById('her-frames');
+  let frame = container.children[idx];
+  if (!frame) { frame = document.createElement('div'); container.appendChild(frame); }
+  const url = herFrameData[idx];
+  if (url) {
+    frame.className = 'photo-frame has-photo';
+    frame.dataset.side = 'hers'; frame.dataset.idx = idx;
+    frame.innerHTML = `<div class="frame-number">${idx+1}</div><img src="${url}" alt="Your Pick ${idx+1}" /><div class="frame-caption">${HER_CAPTIONS[idx]}</div><button class="frame-remove" onclick="removeHerFrame(${idx})">✕</button>`;
+    const img = frame.querySelector('img');
+    img.draggable = true;
+    img.addEventListener('dragstart', () => { dragSrc = { url, fromHerFrame: idx }; img.style.opacity='0.4'; });
+    img.addEventListener('dragend', () => { img.style.opacity='1'; dragSrc=null; });
+    img.addEventListener('touchstart', () => { dragSrc = { url, fromHerFrame: idx }; img.style.opacity='0.5'; }, {passive:true});
+  } else {
+    frame.className = 'photo-frame';
+    frame.dataset.side = 'hers'; frame.dataset.idx = idx;
+    frame.innerHTML = `<div class="frame-number">${idx+1}</div><span class="frame-drop-hint">💕</span><span class="frame-drop-text">Drop your photo here</span><div class="frame-caption">${HER_CAPTIONS[idx]}</div>`;
+  }
+  setupHerFrameDrop(frame, idx);
+}
+
+function setupHerFrameDrop(frame, idx) {
+  frame.addEventListener('dragover', e => { e.preventDefault(); frame.classList.add('drag-over-frame'); });
+  frame.addEventListener('dragleave', () => frame.classList.remove('drag-over-frame'));
+  frame.addEventListener('drop', e => {
+    e.preventDefault(); frame.classList.remove('drag-over-frame');
+    if (!dragSrc) return;
+    const url = dragSrc.url;
+    if (dragSrc.fromHerFrame !== null && dragSrc.fromHerFrame !== undefined) { herFrameData[dragSrc.fromHerFrame] = null; renderHerFrame(dragSrc.fromHerFrame); }
+    herFrameData[idx] = url; renderHerFrame(idx); checkFinish(); dragSrc = null;
+  });
+  frame.addEventListener('touchend', e => {
+    e.preventDefault();
+    if (!dragSrc) return;
+    const touch = e.changedTouches[0];
+    const el = document.elementFromPoint(touch.clientX, touch.clientY);
+    const tf = el ? el.closest('.photo-frame[data-side="hers"]') : null;
+    if (tf) {
+      const tidx = parseInt(tf.dataset.idx);
+      const url = dragSrc.url;
+      if (dragSrc.fromHerFrame !== null && dragSrc.fromHerFrame !== undefined) { herFrameData[dragSrc.fromHerFrame] = null; renderHerFrame(dragSrc.fromHerFrame); }
+      herFrameData[tidx] = url; renderHerFrame(tidx); checkFinish();
+    }
+    document.querySelectorAll('.photo-frame').forEach(f=>f.classList.remove('drag-over-frame'));
+    dragSrc = null;
+  });
+}
+
+function removeHerFrame(idx) { herFrameData[idx]=null; renderHerFrame(idx); checkFinish(); }
+function clearHerFrames() { herFrameData=[null,null,null]; for(let i=0;i<3;i++) renderHerFrame(i); checkFinish(); document.getElementById('gallery-completed').classList.remove('visible'); }
+function checkFinish() {
+  const filled = herFrameData.filter(Boolean).length;
+  document.getElementById('finish-btn').style.display = filled === 3 ? 'inline-block' : 'none';
+}
+function finishGallery() {
+  const gallery = document.getElementById('polaroid-gallery'); gallery.innerHTML = '';
+  const hisImgs = document.querySelectorAll('#his-frames img');
+  hisImgs.forEach((img, i) => {
+    const card = document.createElement('div'); card.className='polaroid-card';
+    card.innerHTML = `<img src="${img.src}" alt="My Pick ${i+1}" /><div class="polaroid-caption">${HIS_CAPTIONS[i]}</div>`;
+    gallery.appendChild(card);
+  });
+  herFrameData.forEach((url, i) => {
+    if (!url) return;
+    const card = document.createElement('div'); card.className='polaroid-card';
+    card.innerHTML = `<img src="${url}" alt="Your Pick ${i+1}" /><div class="polaroid-caption">${HER_CAPTIONS[i]}</div>`;
+    gallery.appendChild(card);
+  });
+  document.getElementById('gallery-completed').classList.add('visible');
+  document.getElementById('gallery-completed').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function rearrangeGallery() { document.getElementById('gallery-completed').classList.remove('visible'); }
+function addToPool(url, isHis, title) {
+  const pool = document.getElementById('upload-pool');
+  const img = document.createElement('img');
+  img.src = url; img.className = 'pool-photo' + (isHis?' his-pick':''); img.draggable = true;
+  img.title = title || 'Drag to a frame';
+  img.addEventListener('dragstart', () => { dragSrc={url, fromHerFrame:null}; img.classList.add('dragging'); });
+  img.addEventListener('dragend', () => { img.classList.remove('dragging'); dragSrc=null; });
+  img.addEventListener('touchstart', () => { dragSrc={url, fromHerFrame:null}; img.style.opacity='0.5'; }, {passive:true});
+  img.addEventListener('touchend', () => { img.style.opacity='1'; });
+  const addBtn = document.getElementById('pool-add-btn');
+  pool.insertBefore(img, addBtn);
+}
+document.getElementById('photo-file-input').addEventListener('change', function() {
+  Array.from(this.files).forEach(file => { addToPool(URL.createObjectURL(file), false); });
+  this.value = '';
+});
+const uploadPool = document.getElementById('upload-pool');
+uploadPool.addEventListener('dragover', e=>{e.preventDefault(); uploadPool.classList.add('drag-over');});
+uploadPool.addEventListener('dragleave', ()=>uploadPool.classList.remove('drag-over'));
+uploadPool.addEventListener('drop', e=>{
+  e.preventDefault(); uploadPool.classList.remove('drag-over');
+  if (dragSrc && dragSrc.fromHerFrame !== null && dragSrc.fromHerFrame !== undefined) { herFrameData[dragSrc.fromHerFrame]=null; renderHerFrame(dragSrc.fromHerFrame); checkFinish(); dragSrc=null; }
+});
+document.addEventListener('touchmove', e=>{
+  if (!dragSrc) return;
+  const touch=e.touches[0];
+  document.querySelectorAll('.photo-frame[data-side="hers"]').forEach(f=>{
+    const r=f.getBoundingClientRect();
+    if(touch.clientX>=r.left&&touch.clientX<=r.right&&touch.clientY>=r.top&&touch.clientY<=r.bottom) f.classList.add('drag-over-frame');
+    else f.classList.remove('drag-over-frame');
+  });
+},{passive:true});
+
+// ══ MEMORY JAR ══
+const MEMORIES = [
+  {label:'🧇 First Waffle',text:'The first time we had waffles together. Simple, warm, perfect — just like us.'},
+  {label:'💻 Linkcode',text:'Those Linkcode days — pretending to work but really just stealing glances at you.'},
+  {label:'☕ Coffee Nation',text:'Every single Coffee Nation trip felt like our little ritual. I hope we never stop. ik we only went there 2 times but its ok'},
+  {label:'🚇 Metro Moment',text:'That metro rides. I replayed it in my head a hundred times.'},
+  {label:'🌙 Late Night Calls',text:'When neither of us wanted to say goodnight. I love that about us.'},
+  {label:'💋 Forehead Kiss',text:"I gave you one and you went quiet. just your head on my shoulder."},
+  {label:'🌹 April 18',text:'9:15 PM. The moment that changed everything. My favourite date in the whole world.'},
+  {label:'😤 No Nickname',text:'You STILL haven\'t given me a nickname. One year, zero nicknames. Unbelievable.'},
+  {label:'🤝 Holding Hands',text:'The way you always reach for my hand. Like it\'s the most natural thing in the world. It is.'},
+];
+function buildJar() {
+  const g=document.getElementById('jar-grid');
+  MEMORIES.forEach(m=>{
+    const btn=document.createElement('button'); btn.className='memory-pill'; btn.textContent=m.label;
+    btn.onclick=()=>{const d=document.getElementById('memory-display');d.style.opacity='0';setTimeout(()=>{d.textContent=m.text;d.style.opacity='1';},220);};
+    g.appendChild(btn);
+  });
+}
+buildJar();
+
+// ══ SONG ══
+let vinylPlaying = false;
+function toggleVinyl(btn){
+  const audio = document.getElementById('song');
+  const vinyl = document.getElementById('vinyl');
+  vinylPlaying = !vinylPlaying;
+  vinyl.classList.toggle('playing', vinylPlaying);
+  if(vinylPlaying){ audio.currentTime = 0; audio.play(); btn.textContent = '⏸ Feeling it…'; }
+  else { audio.pause(); btn.textContent = '▶ Play in your heart'; }
+  audio.onended = () => { vinylPlaying = false; vinyl.classList.remove('playing'); btn.textContent = '▶ Play in your heart'; };
+}
+
+// ══ WORD SEARCH ══
+const WORDS=['LOVE','ALWAYS','KISS','HEART','FOREVER','DARLING','DREAM','OURS','SMILE','HAPPY','FOREHEADKISS','BABYYY','STLAB','SATURDAY','WAFFLE','XERODEGREE','COFFEENATION'];
+const GRID_SIZE=15;
+let grid=[],selectedCells=[],foundWords=new Set(),isSelecting=false;
+let wordPositions = {};
+
+function buildWordSearch(){
+  grid=Array.from({length:GRID_SIZE},()=>Array(GRID_SIZE).fill(''));
+  wordPositions = {};
+  foundWords = new Set();
+  const dirs=[[0,1],[1,0],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]];
+  WORDS.forEach(word=>{
+    for(let t=0;t<200;t++){
+      const dir=dirs[Math.floor(Math.random()*dirs.length)];
+      let r=Math.floor(Math.random()*GRID_SIZE),c=Math.floor(Math.random()*GRID_SIZE);
+      let ok=true;
+      for(let i=0;i<word.length;i++){const nr=r+dir[0]*i,nc=c+dir[1]*i;if(nr<0||nr>=GRID_SIZE||nc<0||nc>=GRID_SIZE||(grid[nr][nc]!==''&&grid[nr][nc]!==word[i])){ok=false;break;}}
+      if(ok){
+        const cells=[];
+        for(let i=0;i<word.length;i++){grid[r+dir[0]*i][c+dir[1]*i]=word[i];cells.push([r+dir[0]*i,c+dir[1]*i]);}
+        wordPositions[word]=cells;
+        break;
+      }
+    }
+  });
+  const alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(let r=0;r<GRID_SIZE;r++)for(let c=0;c<GRID_SIZE;c++)if(!grid[r][c])grid[r][c]=alpha[Math.floor(Math.random()*26)];
+  renderGrid(); renderWordList();
+  document.getElementById('congrats').style.display='none';
+  document.getElementById('game-status').textContent='Select letters by clicking & dragging 💕';
+}
+
+function revealAllWords(){
+  WORDS.forEach(word=>{
+    if(foundWords.has(word))return;
+    const positions=wordPositions[word];
+    if(!positions)return;
+    positions.forEach(([r,c])=>{
+      const cell=[...document.querySelectorAll('.ws-cell')].find(el=>+el.dataset.r===r&&+el.dataset.c===c);
+      if(cell){cell.classList.remove('selecting');cell.classList.add('found');}
+    });
+    foundWords.add(word);
+    document.querySelectorAll('.word-chip').forEach(chip=>{if(chip.textContent===word)chip.classList.add('found');});
+  });
+  document.getElementById('game-status').textContent='All words revealed! 💕';
+  document.getElementById('congrats').style.display='block';
+}
+
+function renderGrid(){
+  const cn=document.getElementById('ws-grid');cn.innerHTML='';
+  for(let r=0;r<GRID_SIZE;r++)for(let c=0;c<GRID_SIZE;c++){
+    const cell=document.createElement('div');cell.className='ws-cell';cell.textContent=grid[r][c];cell.dataset.r=r;cell.dataset.c=c;
+    cell.addEventListener('mousedown',e=>{e.preventDefault();startSelect(cell);});
+    cell.addEventListener('mouseover',()=>{if(isSelecting)continueSelect(cell);});
+    cell.addEventListener('touchstart',e=>{e.preventDefault();startSelect(cell);},{passive:false});
+    cell.addEventListener('touchmove',e=>{e.preventDefault();const t=e.touches[0];const el=document.elementFromPoint(t.clientX,t.clientY);if(el&&el.classList.contains('ws-cell'))continueSelect(el);},{passive:false});
+    cell.addEventListener('mouseup',endSelect);cell.addEventListener('touchend',endSelect);
+    cn.appendChild(cell);
+  }
+  document.addEventListener('mouseup',endSelect);
+}
+function getCells(){return document.querySelectorAll('.ws-cell');}
+function startSelect(cell){isSelecting=true;selectedCells=[cell];highlightSelecting();}
+function continueSelect(cell){
+  if(!selectedCells.length)return;
+  const first=selectedCells[0],r0=+first.dataset.r,c0=+first.dataset.c,r1=+cell.dataset.r,c1=+cell.dataset.c;
+  const dr=r1-r0,dc=c1-c0,len=Math.max(Math.abs(dr),Math.abs(dc));
+  if(len===0){selectedCells=[first];highlightSelecting();return;}
+  const sr=dr===0?0:dr/Math.abs(dr),sc=dc===0?0:dc/Math.abs(dc);
+  if(!(Math.abs(dr)===0||Math.abs(dc)===0||Math.abs(dr)===Math.abs(dc)))return;
+  const ns=[];
+  for(let i=0;i<=len;i++){const tr=r0+sr*i,tc=c0+sc*i;const f=[...getCells()].find(c=>+c.dataset.r===tr&&+c.dataset.c===tc);if(f)ns.push(f);}
+  selectedCells=ns;highlightSelecting();
+}
+function highlightSelecting(){getCells().forEach(c=>{if(!c.classList.contains('found'))c.classList.remove('selecting');});selectedCells.forEach(c=>{if(!c.classList.contains('found'))c.classList.add('selecting');});}
+function endSelect(){
+  if(!isSelecting)return;isSelecting=false;
+  const word=selectedCells.map(c=>c.textContent).join(''),rev=word.split('').reverse().join('');
+  const match=WORDS.find(w=>w===word||w===rev);
+  if(match&&!foundWords.has(match)){
+    foundWords.add(match);
+    selectedCells.forEach(c=>{c.classList.remove('selecting');c.classList.add('found');});
+    document.querySelectorAll('.word-chip').forEach(chip=>{if(chip.textContent===match)chip.classList.add('found');});
+    document.getElementById('game-status').textContent=`✓ Found "${match}"! ${WORDS.length-foundWords.size} left 💕`;
+    if(foundWords.size===WORDS.length){document.getElementById('congrats').style.display='block';document.getElementById('game-status').textContent='';}
+  }else{selectedCells.forEach(c=>{if(!c.classList.contains('found'))c.classList.remove('selecting');});}
+  selectedCells=[];
+}
+function renderWordList(){const list=document.getElementById('word-list');list.innerHTML='';WORDS.forEach(w=>{const chip=document.createElement('div');chip.className='word-chip';chip.textContent=w;list.appendChild(chip);});}
+buildWordSearch();
+
+// ══ CROSSWORD ══
+const CW_ENTRIES=[
+  {num:1,dir:'across',row:0,col:0,answer:'LOVE',clue:'What we have 💕'},
+  {num:2,dir:'across',row:2,col:0,answer:'KISS',clue:'What I give you on the forehead'},
+  {num:3,dir:'across',row:4,col:0,answer:'SATURDAY',clue:'Our favourite day of the week 💋'},
+  {num:4,dir:'across',row:6,col:0,answer:'WAFFLE',clue:'What you like the most and want to quit 🧇'},
+  {num:5,dir:'across',row:8,col:0,answer:'SMILE',clue:'What you always give me 😊'},
+  {num:1,dir:'down',row:0,col:0,answer:'LAWS',clue:"_ of attraction — that's us"},
+  {num:6,dir:'down',row:0,col:2,answer:'VOWS',clue:"Promises we'll make someday"},
+  {num:7,dir:'down',row:2,col:4,answer:'STLAB',clue:'Where we both grind 💻'},
+  {num:8,dir:'down',row:4,col:7,answer:'DREAM',clue:'What you are to me 💭'},
+];
+const CW_ROWS=9,CW_COLS=9;
+let cwGrid=[],cwActive=null,cwActiveDir='across';
+function buildCrossword(){
+  cwGrid=Array.from({length:CW_ROWS},()=>Array(CW_COLS).fill(null));
+  CW_ENTRIES.forEach(entry=>{
+    for(let i=0;i<entry.answer.length;i++){
+      const r=entry.dir==='across'?entry.row:entry.row+i,c=entry.dir==='across'?entry.col+i:entry.col;
+      if(r<CW_ROWS&&c<CW_COLS){if(!cwGrid[r][c])cwGrid[r][c]={letter:entry.answer[i],num:null,value:'',entries:[]};cwGrid[r][c].letter=entry.answer[i];cwGrid[r][c].entries.push({num:entry.num,dir:entry.dir});}
+    }
+    if(cwGrid[entry.row][entry.col])cwGrid[entry.row][entry.col].num=entry.num;
+  });
+  renderCrossword();renderCwClues();
+}
+function renderCrossword(){
+  const cn=document.getElementById('cw-grid');cn.style.gridTemplateColumns=`repeat(${CW_COLS},34px)`;cn.innerHTML='';
+  for(let r=0;r<CW_ROWS;r++)for(let c=0;c<CW_COLS;c++){
+    const cd=cwGrid[r][c],div=document.createElement('div');
+    div.className='cw-cell '+(cd?'white':'black');div.dataset.r=r;div.dataset.c=c;
+    if(cd){
+      if(cd.num){const n=document.createElement('span');n.className='cw-num';n.textContent=cd.num;div.appendChild(n);}
+      const inp=document.createElement('input');inp.className='cw-input';inp.maxLength=1;inp.value=cd.value||'';inp.dataset.r=r;inp.dataset.c=c;
+      inp.addEventListener('click',()=>cwCellClick(r,c));inp.addEventListener('keydown',e=>cwKeyDown(e,r,c));inp.addEventListener('input',e=>cwInputHandler(e,r,c));
+      div.appendChild(inp);
+    }
+    cn.appendChild(div);
+  }
+}
+function cwCellClick(r,c){if(!cwGrid[r][c])return;if(cwActive&&cwActive[0]===r&&cwActive[1]===c)cwActiveDir=cwActiveDir==='across'?'down':'across';cwActive=[r,c];highlightCwWord();getCwInput(r,c)?.focus();}
+function getCwInput(r,c){return document.querySelector(`.cw-input[data-r="${r}"][data-c="${c}"]`);}
+function highlightCwWord(){
+  document.querySelectorAll('.cw-cell.white').forEach(el=>el.classList.remove('active','highlighted'));
+  if(!cwActive)return;
+  const[ar,ac]=cwActive;
+  document.querySelector(`.cw-cell[data-r="${ar}"][data-c="${ac}"]`)?.classList.add('active');
+  const entry=CW_ENTRIES.find(e=>{if(e.dir!==cwActiveDir)return false;for(let i=0;i<e.answer.length;i++){const r=e.dir==='across'?e.row:e.row+i,c=e.dir==='across'?e.col+i:e.col;if(r===ar&&c===ac)return true;}return false;});
+  if(entry){
+    for(let i=0;i<entry.answer.length;i++){const r=entry.dir==='across'?entry.row:entry.row+i,c=entry.dir==='across'?entry.col+i:entry.col;const el=document.querySelector(`.cw-cell[data-r="${r}"][data-c="${c}"]`);if(el&&!(r===ar&&c===ac))el.classList.add('highlighted');}
+    document.querySelectorAll('.cw-clue').forEach(el=>el.classList.remove('active'));
+    document.querySelector(`.cw-clue[data-num="${entry.num}"][data-dir="${entry.dir}"]`)?.classList.add('active');
+  }
+}
+function cwKeyDown(e,r,c){
+  if(e.key==='ArrowRight'){e.preventDefault();moveCw(r,c,0,1);}else if(e.key==='ArrowLeft'){e.preventDefault();moveCw(r,c,0,-1);}
+  else if(e.key==='ArrowDown'){e.preventDefault();moveCw(r,c,1,0);}else if(e.key==='ArrowUp'){e.preventDefault();moveCw(r,c,-1,0);}
+  else if(e.key==='Backspace'){if(cwGrid[r][c]&&!cwGrid[r][c].value){moveCw(r,c,cwActiveDir==='down'?-1:0,cwActiveDir==='across'?-1:0);}}
+}
+function cwInputHandler(e,r,c){const val=e.target.value.toUpperCase().slice(-1);e.target.value=val;if(cwGrid[r][c])cwGrid[r][c].value=val;if(val)moveCw(r,c,cwActiveDir==='down'?1:0,cwActiveDir==='across'?1:0);}
+function moveCw(r,c,dr,dc){const nr=r+dr,nc=c+dc;if(nr>=0&&nr<CW_ROWS&&nc>=0&&nc<CW_COLS&&cwGrid[nr][nc]){cwActive=[nr,nc];highlightCwWord();getCwInput(nr,nc)?.focus();}}
+function renderCwClues(){
+  const cn=document.getElementById('cw-clues');
+  const a=CW_ENTRIES.filter(e=>e.dir==='across'),d=CW_ENTRIES.filter(e=>e.dir==='down');
+  cn.innerHTML=`<div class="cw-clue-group"><h3>Across</h3>${a.map(e=>`<div class="cw-clue" data-num="${e.num}" data-dir="across" onclick="cwClueClick(${e.num},'across')">${e.num}. ${e.clue}</div>`).join('')}</div><div class="cw-clue-group"><h3>Down</h3>${d.map(e=>`<div class="cw-clue" data-num="${e.num}" data-dir="down" onclick="cwClueClick(${e.num},'down')">${e.num}. ${e.clue}</div>`).join('')}</div>`;
+}
+function cwClueClick(num,dir){const e=CW_ENTRIES.find(e=>e.num===num&&e.dir===dir);if(!e)return;cwActiveDir=dir;cwActive=[e.row,e.col];highlightCwWord();getCwInput(e.row,e.col)?.focus();}
+function checkCrossword(){
+  let allCorrect=true;
+  CW_ENTRIES.forEach(entry=>{
+    let ok=true;
+    for(let i=0;i<entry.answer.length;i++){const r=entry.dir==='across'?entry.row:entry.row+i,c=entry.dir==='across'?entry.col+i:entry.col;if(cwGrid[r]&&cwGrid[r][c]&&(cwGrid[r][c].value||'').toUpperCase()!==entry.answer[i]){ok=false;allCorrect=false;}}
+    const el=document.querySelector(`.cw-clue[data-num="${entry.num}"][data-dir="${entry.dir}"]`);if(el)ok?el.classList.add('solved'):el.classList.remove('solved');
+  });
+  if(allCorrect)alert('🎉 You got every answer! You really do know us! 💕');
+}
+function revealCrossword(){CW_ENTRIES.forEach(e=>{for(let i=0;i<e.answer.length;i++){const r=e.dir==='across'?e.row:e.row+i,c=e.dir==='across'?e.col+i:e.col;if(cwGrid[r]&&cwGrid[r][c]){cwGrid[r][c].value=e.answer[i];const inp=getCwInput(r,c);if(inp)inp.value=e.answer[i];}}}); document.querySelectorAll('.cw-clue').forEach(el=>el.classList.add('solved'));}
+function resetCrossword(){for(let r=0;r<CW_ROWS;r++)for(let c=0;c<CW_COLS;c++)if(cwGrid[r]&&cwGrid[r][c]){cwGrid[r][c].value='';const inp=getCwInput(r,c);if(inp)inp.value='';}document.querySelectorAll('.cw-clue').forEach(el=>el.classList.remove('solved'));}
+buildCrossword();
+
+// ══ TIC TAC TOE ══
+let tttBoard=Array(9).fill(null),tttXScore=0,tttOScore=0,tttTies=0,tttGameNum=0,tttOver=false,tttXTurn=true;
+function resetTtt(forceNew){tttBoard=Array(9).fill(null);tttOver=false;tttXTurn=true;if(forceNew)tttGameNum++;document.getElementById('ttt-status').textContent='Your turn! 💕';document.getElementById('ttt-game-count').textContent=`Game ${tttGameNum+1}`;renderTtt();}
+function renderTtt(){const b=document.getElementById('ttt-board');b.innerHTML='';tttBoard.forEach((val,i)=>{const cell=document.createElement('div');cell.className='ttt-cell';cell.textContent=val==='X'?'✕':val==='O'?'❤️':'';cell.style.fontSize=val?'2rem':'0';if(!val&&!tttOver)cell.onclick=()=>tttClick(i);b.appendChild(cell);});}
+function tttClick(i){if(tttBoard[i]||tttOver||!tttXTurn)return;tttBoard[i]='X';tttXTurn=false;renderTtt();const win=checkWinner(tttBoard);if(win){tttOver=true;if(win==='X'){tttXScore++;document.getElementById('ttt-x-score').textContent=tttXScore;document.getElementById('ttt-status').textContent='You won! 🥹';highlightWin(win);setTimeout(()=>document.getElementById('ttt-modal').classList.add('active'),600);}return;}if(tttBoard.every(v=>v)){tttOver=true;tttTies++;document.getElementById('ttt-tie-score').textContent=tttTies;document.getElementById('ttt-status').textContent="It's a tie! 💕";setTimeout(()=>{tttGameNum++;resetTtt();},1500);return;}setTimeout(()=>aiMove(),500);}
+function aiMove(){const move=tttGameNum<2?getBestMove('O'):getDumbMove();if(move===null||move===undefined)return;tttBoard[move]='O';tttXTurn=true;renderTtt();const win=checkWinner(tttBoard);if(win){tttOver=true;if(win==='O'){tttOScore++;document.getElementById('ttt-o-score').textContent=tttOScore;document.getElementById('ttt-status').textContent='I won this one 😏 Try again!';highlightWin(win);setTimeout(()=>{tttGameNum++;resetTtt();},2000);}return;}if(tttBoard.every(v=>v)){tttOver=true;tttTies++;document.getElementById('ttt-tie-score').textContent=tttTies;document.getElementById('ttt-status').textContent="It's a tie! 💕";setTimeout(()=>{tttGameNum++;resetTtt();},1500);return;}document.getElementById('ttt-status').textContent='Your turn! 💕';}
+function getDumbMove(){const e=tttBoard.map((v,i)=>v===null?i:-1).filter(i=>i>=0),safe=e.filter(i=>{const b=[...tttBoard];b[i]='O';return checkWinner(b)!=='O';});return safe.length?safe[Math.floor(Math.random()*safe.length)]:e[0];}
+function getBestMove(p){const o=p==='O'?'X':'O';for(let i=0;i<9;i++){if(!tttBoard[i]){const b=[...tttBoard];b[i]=p;if(checkWinner(b)===p)return i;}}for(let i=0;i<9;i++){if(!tttBoard[i]){const b=[...tttBoard];b[i]=o;if(checkWinner(b)===o)return i;}}if(!tttBoard[4])return 4;const cr=[0,2,6,8].filter(i=>!tttBoard[i]);if(cr.length)return cr[Math.floor(Math.random()*cr.length)];return[1,3,5,7].find(i=>!tttBoard[i]);}
+function checkWinner(b){const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(const[a,c,d]of lines){if(b[a]&&b[a]===b[c]&&b[a]===b[d])return b[a];}return null;}
+function highlightWin(w){const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],cells=document.querySelectorAll('.ttt-cell');for(const line of lines){if(tttBoard[line[0]]===w&&tttBoard[line[1]]===w&&tttBoard[line[2]]===w)line.forEach(i=>cells[i].classList.add('win'));}}
+resetTtt();
+
+// ══ DOTS & BOXES — 7×7 grid of dots = 6×6 boxes ══
+const DAB_N = 7;
+const DAB_CANVAS_SIZE = 420;
+const DAB_PAD = 36;
+const DAB_STEP = (DAB_CANVAS_SIZE - 2 * DAB_PAD) / (DAB_N - 1);
+const DAB_DOT_R = 5;
+const DAB_LINE_HIT = 12;
+
+const dabCanvas = document.getElementById('dab-canvas');
+dabCanvas.width = DAB_CANVAS_SIZE;
+dabCanvas.height = DAB_CANVAS_SIZE;
+const dabCtx = dabCanvas.getContext('2d');
+
+let dabHLines = [], dabVLines = [], dabBoxes = [];
+let dabHerTurn = true, dabHerScore = 0, dabHisScore = 0, dabGameOver = false;
+
+function dabReset() {
+  dabHLines = Array.from({length: DAB_N}, () => Array(DAB_N - 1).fill(null));
+  dabVLines = Array.from({length: DAB_N - 1}, () => Array(DAB_N).fill(null));
+  dabBoxes = Array.from({length: DAB_N - 1}, () => Array(DAB_N - 1).fill(null));
+  dabHerTurn = true; dabHerScore = 0; dabHisScore = 0; dabGameOver = false;
+  document.getElementById('dab-her-score').textContent = 0;
+  document.getElementById('dab-his-score').textContent = 0;
+  document.getElementById('dab-status').textContent = 'Your turn 💕 — tap a line between two dots!';
+  dabDraw();
+}
+
+function dabDot(r, c) {
+  return { x: DAB_PAD + c * DAB_STEP, y: DAB_PAD + r * DAB_STEP };
+}
+
+function dabDraw() {
+  const ctx = dabCtx;
+  const W = dabCanvas.width, H = dabCanvas.height;
+  ctx.clearRect(0, 0, W, H);
+  for (let r = 0; r < DAB_N - 1; r++) {
+    for (let c = 0; c < DAB_N - 1; c++) {
+      if (dabBoxes[r][c]) {
+        const tl = dabDot(r, c);
+        ctx.fillStyle = dabBoxes[r][c] === 'her' ? 'rgba(232,160,160,0.35)' : 'rgba(160,196,232,0.35)';
+        ctx.fillRect(tl.x, tl.y, DAB_STEP, DAB_STEP);
+        ctx.font = Math.round(DAB_STEP * 0.4) + 'px serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(dabBoxes[r][c] === 'her' ? '💕' : '💙', tl.x + DAB_STEP/2, tl.y + DAB_STEP/2);
+      }
+    }
+  }
+  for (let r = 0; r < DAB_N; r++) {
+    for (let c = 0; c < DAB_N - 1; c++) {
+      const a = dabDot(r, c), b = dabDot(r, c + 1);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      if (dabHLines[r][c] !== null) { ctx.strokeStyle = dabHLines[r][c] === 'her' ? '#e8a0a0' : '#a0c4e8'; ctx.lineWidth = 3; }
+      else { ctx.strokeStyle = '#f0d5d5'; ctx.lineWidth = 2; }
+      ctx.stroke();
+    }
+  }
+  for (let r = 0; r < DAB_N - 1; r++) {
+    for (let c = 0; c < DAB_N; c++) {
+      const a = dabDot(r, c), b = dabDot(r + 1, c);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      if (dabVLines[r][c] !== null) { ctx.strokeStyle = dabVLines[r][c] === 'her' ? '#e8a0a0' : '#a0c4e8'; ctx.lineWidth = 3; }
+      else { ctx.strokeStyle = '#f0d5d5'; ctx.lineWidth = 2; }
+      ctx.stroke();
+    }
+  }
+  for (let r = 0; r < DAB_N; r++) {
+    for (let c = 0; c < DAB_N; c++) {
+      const d = dabDot(r, c);
+      ctx.beginPath(); ctx.arc(d.x, d.y, DAB_DOT_R, 0, Math.PI * 2);
+      ctx.fillStyle = '#c0636b'; ctx.fill();
+    }
+  }
+}
+
+function dabGetLine(px, py) {
+  for (let r = 0; r < DAB_N; r++) {
+    for (let c = 0; c < DAB_N - 1; c++) {
+      if (dabHLines[r][c] !== null) continue;
+      const a = dabDot(r, c), b = dabDot(r, c + 1);
+      const mx = (a.x + b.x) / 2, my = a.y;
+      if (Math.abs(px - mx) < DAB_STEP / 2 && Math.abs(py - my) < DAB_LINE_HIT) return { type: 'h', r, c };
+    }
+  }
+  for (let r = 0; r < DAB_N - 1; r++) {
+    for (let c = 0; c < DAB_N; c++) {
+      if (dabVLines[r][c] !== null) continue;
+      const a = dabDot(r, c), b = dabDot(r + 1, c);
+      const mx = a.x, my = (a.y + b.y) / 2;
+      if (Math.abs(px - mx) < DAB_LINE_HIT && Math.abs(py - my) < DAB_STEP / 2) return { type: 'v', r, c };
+    }
+  }
+  return null;
+}
+
+function dabClaimBoxes(player) {
+  let claimed = 0;
+  for (let r = 0; r < DAB_N - 1; r++) {
+    for (let c = 0; c < DAB_N - 1; c++) {
+      if (dabBoxes[r][c]) continue;
+      if (dabHLines[r][c] !== null && dabHLines[r+1][c] !== null && dabVLines[r][c] !== null && dabVLines[r][c+1] !== null) {
+        dabBoxes[r][c] = player; claimed++;
+      }
+    }
+  }
+  return claimed;
+}
+
+function dabAllFilled() {
+  for (let r = 0; r < DAB_N; r++) for (let c = 0; c < DAB_N - 1; c++) if (dabHLines[r][c] === null) return false;
+  for (let r = 0; r < DAB_N - 1; r++) for (let c = 0; c < DAB_N; c++) if (dabVLines[r][c] === null) return false;
+  return true;
+}
+
+function dabGetAllEmptyLines() {
+  const lines = [];
+  for (let r = 0; r < DAB_N; r++) for (let c = 0; c < DAB_N - 1; c++) if (dabHLines[r][c] === null) lines.push({type:'h',r,c});
+  for (let r = 0; r < DAB_N - 1; r++) for (let c = 0; c < DAB_N; c++) if (dabVLines[r][c] === null) lines.push({type:'v',r,c});
+  return lines;
+}
+
+function dabSimulateClaim(line) {
+  let count = 0;
+  const tempH = dabHLines.map(r=>[...r]);
+  const tempV = dabVLines.map(r=>[...r]);
+  if (line.type === 'h') tempH[line.r][line.c] = 'his'; else tempV[line.r][line.c] = 'his';
+  for (let r = 0; r < DAB_N - 1; r++) for (let c = 0; c < DAB_N - 1; c++) {
+    if (!dabBoxes[r][c] && tempH[r][c] !== null && tempH[r+1][c] !== null && tempV[r][c] !== null && tempV[r][c+1] !== null) count++;
+  }
+  return count;
+}
+
+function dabMakeMove(line, player) {
+  if (line.type === 'h') dabHLines[line.r][line.c] = player;
+  else dabVLines[line.r][line.c] = player;
+  const claimed = dabClaimBoxes(player);
+  if (player === 'her') { dabHerScore += claimed; document.getElementById('dab-her-score').textContent = dabHerScore; }
+  else { dabHisScore += claimed; document.getElementById('dab-his-score').textContent = dabHisScore; }
+  return claimed;
+}
+
+function dabAiMove() {
+  const empty = dabGetAllEmptyLines();
+  if (!empty.length) return;
+  let best = empty.find(l => dabSimulateClaim(l) > 0);
+  if (!best) {
+    best = empty.find(l => {
+      if (l.type==='h') dabHLines[l.r][l.c]='his'; else dabVLines[l.r][l.c]='his';
+      const safe = dabGetAllEmptyLines().every(nl => dabSimulateClaim(nl) === 0);
+      if (l.type==='h') dabHLines[l.r][l.c]=null; else dabVLines[l.r][l.c]=null;
+      return safe;
+    });
+  }
+  if (!best) best = empty[Math.floor(Math.random() * empty.length)];
+  const claimed = dabMakeMove(best, 'his');
+  dabDraw();
+  if (dabAllFilled()) { dabEndGame(); return; }
+  if (claimed > 0) { document.getElementById('dab-status').textContent = 'I claimed a box! 😏 Going again…'; setTimeout(dabAiMove, 700); }
+  else { dabHerTurn = true; document.getElementById('dab-status').textContent = 'Your turn 💕 — tap a line!'; }
+}
+
+function dabPlayerMove(px, py) {
+  if (!dabHerTurn || dabGameOver) return;
+  const line = dabGetLine(px, py);
+  if (!line) return;
+  const claimed = dabMakeMove(line, 'her');
+  dabDraw();
+  if (dabAllFilled()) { dabEndGame(); return; }
+  if (claimed > 0) { document.getElementById('dab-status').textContent = `You claimed ${claimed} box${claimed>1?'es':''}! 🎉 Go again!`; }
+  else { dabHerTurn = false; document.getElementById('dab-status').textContent = 'My turn… 💙'; setTimeout(dabAiMove, 600); }
+}
+
+function dabEndGame() {
+  dabGameOver = true;
+  if (dabHerScore > dabHisScore) {
+    document.getElementById('dab-modal-emoji').textContent = '🎉💕';
+    document.getElementById('dab-modal-title').textContent = 'You Won!';
+    document.getElementById('dab-modal-body').textContent = `${dabHerScore} boxes vs my ${dabHisScore}. You always win with me 💕`;
+  } else if (dabHisScore > dabHerScore) {
+    document.getElementById('dab-modal-emoji').textContent = '😏💙';
+    document.getElementById('dab-modal-title').textContent = 'I Won This One!';
+    document.getElementById('dab-modal-body').textContent = `${dabHisScore} boxes vs your ${dabHerScore}. But you still win my heart every day 💕`;
+  } else {
+    document.getElementById('dab-modal-emoji').textContent = '💕💙';
+    document.getElementById('dab-modal-title').textContent = "It's a Tie!";
+    document.getElementById('dab-modal-body').textContent = `${dabHerScore} boxes each — perfectly balanced, just like us 💕`;
+  }
+  document.getElementById('dab-modal').classList.add('active');
+}
+
+function dabGetPos(e) {
+  const rect = dabCanvas.getBoundingClientRect();
+  const scaleX = dabCanvas.width / rect.width;
+  const scaleY = dabCanvas.height / rect.height;
+  if (e.touches) { return { x: (e.touches[0].clientX - rect.left) * scaleX, y: (e.touches[0].clientY - rect.top) * scaleY }; }
+  return { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
+}
+dabCanvas.addEventListener('click', e => { const p=dabGetPos(e); dabPlayerMove(p.x, p.y); });
+dabCanvas.addEventListener('touchstart', e => { e.preventDefault(); const p=dabGetPos(e); dabPlayerMove(p.x, p.y); }, {passive:false});
+dabReset();
+</script>
+</body>
+</html>
